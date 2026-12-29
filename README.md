@@ -1,6 +1,19 @@
-# Unphotogenic
+<h1 align="center">
+  <img src="assets/icon.svg" width="40" height="40" align="center" alt="">
+  Unphotogenic
+</h1>
 
-Bạn có 10 giây để chụp ảnh đại diện. Chỉ cần bạn chớp mắt một lần là hội bạn thân có luôn ảnh chúc mừng sinh nhật.
+<p align="center">
+  Bạn có 10 giây để chụp ảnh đại diện.<br>
+  Chỉ cần bạn chớp mắt một lần là hội bạn thân có luôn ảnh chúc mừng sinh nhật.
+</p>
+
+## Demo
+
+<p align="center">
+  <a href="assets/demo/home.png"><img src="assets/demo/home.png" width="53%" alt="Trang chủ Unphotogenic với hai ảnh mèo minh họa và nút Mở camera"></a>
+  <a href="assets/demo/result.png"><img src="assets/demo/result.png" width="44%" alt="Kết quả sau 10 giây với hai bức ảnh Peak Performance và Under Maintenance"></a>
+</p>
 
 ## Chạy local
 
