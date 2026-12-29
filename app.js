@@ -1,9 +1,13 @@
 import { features, shortlist, select } from "./score.mjs";
 import { pickCaptions } from "./captions.mjs";
+import { savePhoto } from "./save.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const video = $("video");
 const shots = [...document.querySelectorAll(".pair canvas")];
+const saveDialog = $("#save");
+const saveButton = $("#download");
+let photo;
 let captions = pickCaptions();
 document.querySelectorAll(".stack figcaption").forEach((caption, i) => {
   caption.textContent = captions[i];
@@ -57,6 +61,10 @@ function stop() {
 }
 function clear() {
   stop();
+  if (saveDialog.open) saveDialog.close();
+  $("#save img").removeAttribute("src");
+  if (photo?.blob) URL.revokeObjectURL(photo.url);
+  photo = null;
   shots.forEach((c) => (c.width = 0));
   text("#error", "");
   show("home");
@@ -201,9 +209,21 @@ function finish() {
     c.parentElement.querySelector("code").textContent =
       (time / 1000).toFixed(1) + "s";
   });
+  saveButton.disabled = true;
   show("result");
+  const id = session;
+  const out = collage();
+  out.toBlob((blob) => {
+    if (id !== session) return;
+    photo = {
+      blob,
+      name: "Unphotogenic-" + Date.now() + ".png",
+      url: blob ? URL.createObjectURL(blob) : out.toDataURL("image/png"),
+    };
+    saveButton.disabled = false;
+  }, "image/png");
 }
-function download() {
+function collage() {
   const out = document.createElement("canvas");
   out.width = 1400;
   out.height = 840;
@@ -230,15 +250,25 @@ function download() {
       124,
     );
   });
+  return out;
+}
+
+function download({ url, name }) {
   const link = document.createElement("a");
-  link.href = out.toDataURL("image/png");
-  link.download = "Unphotogenic-" + Date.now() + ".png";
+  link.href = url;
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
 }
 
-$("#help").onclick = () => $("dialog").showModal();
+function preview(image) {
+  if (image !== photo) return;
+  $("#save img").src = image.url;
+  saveDialog.showModal();
+}
+
+$("#help").onclick = () => $("#instructions").showModal();
 $("#open").onclick = $("#again").onclick = openCamera;
 $("#cancel").onclick = $("#delete").onclick = clear;
 $("#start").onclick = () => {
@@ -250,7 +280,16 @@ $("#start").onclick = () => {
     "Cười nhẹ một chút, rồi nháy mắt, nghiêng đầu hoặc giả vờ hắt hơi.",
   );
 };
-$("#download").onclick = download;
+saveButton.onclick = async () => {
+  if (!photo) return;
+  const current = photo;
+  saveButton.disabled = true;
+  try {
+    await savePhoto(current, { download, preview });
+  } finally {
+    if (current === photo) saveButton.disabled = false;
+  }
+};
 window.addEventListener("pagehide", clear);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !$("#studio").hidden)

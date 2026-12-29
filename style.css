@@ -259,6 +259,20 @@ dialog {
 dialog::backdrop {
   background: #211e2088;
 }
+#save {
+  padding: 20px;
+}
+#save h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+#save img {
+  display: block;
+  width: 100%;
+  border: 2px solid;
+  border-radius: 8px;
+  -webkit-touch-callout: default;
+}
 dialog h2 {
   font-size: 32px;
   margin-top: 0;

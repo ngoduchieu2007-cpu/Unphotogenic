@@ -5,7 +5,11 @@
 
 <p align="center">
   Bạn có 10 giây để chụp ảnh đại diện.<br>
-  Chỉ cần bạn chớp mắt một lần là hội bạn thân có luôn ảnh chúc mừng sinh nhật.
+  Chỉ cần bạn chớp mắt một lần là hội bạn thân có luôn ảnh chúc mừng sinh nhật. :>>>>
+</p>
+
+<p align="center">
+  <a href="https://ngoduchieu2007-cpu.github.io/Unphotogenic/"><strong>📸 Chụp thử ngay trên trình duyệt</strong></a>
 </p>
 
 ## Demo
@@ -15,7 +19,7 @@
   <a href="assets/demo/result.png"><img src="assets/demo/result.png" width="44%" alt="Kết quả sau 10 giây với hai bức ảnh Peak Performance và Under Maintenance"></a>
 </p>
 
-## Chạy local
+## Cách chạy local trên máy
 
 Mở terminal trong thư mục dự án và chạy lệnh sau bằng Python 3.
 
@@ -31,4 +35,5 @@ Mở [http://127.0.0.1:8000](http://127.0.0.1:8000) trên Chrome hoặc Safari.
 2. Khi thấy **Đã thấy bạn!**, bấm **Bắt đầu chụp**.
 3. Trong 10 giây, cười thật đẹp rồi thử nháy mắt, nghiêng đầu hoặc giả vờ hắt hơi.
 4. Xem hai ảnh AI chọn kèm một cặp tiêu đề ngẫu nhiên. Có khi chỉ một cái nháy mắt đã đưa bạn từ **😎 GPA 4.0** xuống **💀 GPA 0.4**.
-5. Bấm **Tải ảnh ghép** để lưu PNG, **Chụp lại** để thử cặp mới hoặc **Xóa ảnh** để phi tang bằng chứng.
+5. Bấm **Tải ảnh ghép**. Máy tính sẽ tải tệp PNG. Trên điện thoại, chọn **Lưu hình ảnh** hoặc gửi cho bạn bè qua bảng chia sẻ. Nếu thấy ảnh xem trước, hãy nhấn giữ ảnh để lưu.
+6. Bấm **Chụp lại** để thử cặp mới hoặc **Xóa ảnh** để phi tang bằng chứng.

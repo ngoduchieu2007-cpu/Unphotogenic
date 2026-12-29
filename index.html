@@ -83,7 +83,13 @@
         <button id="delete" class="secondary">Xóa ảnh</button>
       </section>
     </main>
-    <dialog>
+    <dialog id="save" aria-labelledby="save-title">
+      <form method="dialog"><button aria-label="Đóng">×</button></form>
+      <h2 id="save-title">Lưu ảnh ghép</h2>
+      <p>Nhấn giữ ảnh bên dưới rồi chọn <b>Lưu hình ảnh</b> hoặc <b>Thêm vào Ảnh</b>.</p>
+      <img alt="Ảnh ghép hai khoảnh khắc của bạn" />
+    </dialog>
+    <dialog id="instructions">
       <form method="dialog"><button aria-label="Đóng">×</button></form>
       <h2>Cách chơi</h2>
       <p>
@@ -96,8 +102,9 @@
       </p>
       <p>
         <b>03 · Xem ảnh</b><br />AI đo biểu cảm. Ứng dụng chọn một khung hình rõ
-        mặt và một khung hình có biểu cảm khác biệt. Tải ảnh ghép nếu bạn muốn
-        giữ lại.
+        mặt và một khung hình có biểu cảm khác biệt. Bấm <b>Tải ảnh ghép</b>
+        để lưu. Trên điện thoại, chọn <b>Lưu hình ảnh</b> trong bảng chia sẻ
+        hoặc nhấn giữ ảnh xem trước.
       </p>
     </dialog>
     <script type="module" src="app.js"></script>
