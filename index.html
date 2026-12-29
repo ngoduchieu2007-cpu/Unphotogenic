@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Unphotogenic — 10 giây, 2 tấm ảnh</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="camera" viewBox="0 0 24 24">
+        <path d="M3 6h4l2-3h6l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+    </svg>
+    <header>
+      <a href="./"
+        ><img width="37" src="assets/icon.svg" alt="" />Unphotogenic</a
+      ><button id="help">Cách chơi <b>?</b></button>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <small><i></i> AI PHOTO BOOTH</small>
+          <h1>Ảnh mình đăng.<br />Ảnh bạn <em>tag.</em></h1>
+          <p>
+            Nhìn vào camera trong 10 giây. AI sẽ chọn một tấm để bạn đăng và một
+            tấm để hội bạn thân đăng hộ.
+          </p>
+          <button class="primary" id="open">
+            <svg><use href="#camera" /></svg>Mở camera<span
+              ><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg
+            ></span>
+          </button>
+          <div id="error" role="alert"></div>
+        </div>
+        <div class="stack" aria-label="Ảnh minh họa">
+          <figure>
+            <img src="assets/pose.svg" alt="Mèo tạo dáng" />
+            <figcaption lang="en"></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/candid.svg" alt="Mèo bị chụp lúc hắt hơi" />
+            <figcaption lang="en"></figcaption>
+          </figure>
+          <svg class="accent" viewBox="0 0 70 65">
+            <path d="M12 46 5 17M30 39 41 6M44 52 65 36" />
+          </svg>
+        </div>
+      </section>
+      <section id="studio" hidden>
+        <div class="screen">
+          <video muted autoplay playsinline></video>
+          <div class="meter"><div></div></div>
+          <strong id="timer">10s</strong>
+          <div id="signal"></div>
+        </div>
+        <div class="instructions">
+          <small><i></i> PHOTO BOOTH</small>
+          <h2 id="title">Vào khung hình</h2>
+          <p id="tip">
+            Đứng một mình, nhìn rõ camera và thử vài biểu cảm khác nhau.
+          </p>
+          <button id="start" class="primary" disabled>Bắt đầu chụp</button>
+          <button id="cancel" class="secondary">Hủy</button>
+        </div>
+      </section>
+      <section id="result" hidden>
+        <small>CUỘN ẢNH CỦA BẠN</small>
+        <div class="pair">
+          <figure>
+            <figcaption lang="en"><span></span><code></code></figcaption>
+            <canvas></canvas>
+          </figure>
+          <figure>
+            <figcaption lang="en"><span></span><code></code></figcaption>
+            <canvas></canvas>
+          </figure>
+        </div>
+        <button class="primary" id="download">↓ &nbsp; Tải ảnh ghép</button>
+        <button id="again" class="secondary">Chụp lại</button>
+        <button id="delete" class="secondary">Xóa ảnh</button>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog"><button aria-label="Đóng">×</button></form>
+      <h2>Cách chơi</h2>
+      <p>
+        <b>01 · Mở camera</b><br />Cho phép truy cập camera và giữ một khuôn mặt
+        trong khung hình.
+      </p>
+      <p>
+        <b>02 · Diễn trong 10 giây</b><br />Bấm bắt đầu, cười nhẹ rồi thử nháy
+        mắt, nghiêng đầu hoặc giả vờ hắt hơi.
+      </p>
+      <p>
+        <b>03 · Xem ảnh</b><br />AI đo biểu cảm. Ứng dụng chọn một khung hình rõ
+        mặt và một khung hình có biểu cảm khác biệt. Tải ảnh ghép nếu bạn muốn
+        giữ lại.
+      </p>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
